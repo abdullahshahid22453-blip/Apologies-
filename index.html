@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Joey 💛</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(180deg,#FFF9C4,#FFE082);
+overflow-x:hidden;
+color:#333;
+}
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:25px;
+max-width:800px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+animation:fade 0.8s ease;
+}
+
+h1,h2{margin-bottom:15px}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#FFD54F;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.duck{
+font-size:70px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.hidden{display:none;}
+
+.reason{
+background:#FFFDE7;
+padding:15px;
+margin:10px;
+border-radius:15px;
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+color:#ff4d6d;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:0.7;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+<div class="duck">🦆</div>
+<h1>For Joey 💛</h1>
+<p>This is not just an apology… it’s me trying to show you I understand what I did wrong.</p>
+<button onclick="start()">Open My Heart 💖</button>
+</section>
+
+<section id="step1" class="hidden">
+<div class="card">
+<h2>I Need to Say This First</h2>
+<p>
+I know I hurt you by throwing away your makeup without asking you.
+I should have respected your things and talked to you first.
+</p>
+<button onclick="step2()">Continue</button>
+</div>
+</section>
+
+<section id="step2" class="hidden">
+<div class="card">
+<h2>What I Did Was Wrong</h2>
+<p>
+My intention doesn’t matter more than your trust.
+I made a decision that wasn’t mine to make.
+And I understand why that hurt you.
+</p>
+<button onclick="step3()">Keep Going</button>
+</div>
+</section>
+
+<script>
+function start(){
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("step1").classList.remove("hidden");
+}
+
+function step2(){
+document.getElementById("step1").classList.add("hidden");
+document.getElementById("step2").classList.remove("hidden");
+}
+
+// floating hearts
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
+<!-- STEP 3 -->
+<section id="step3" class="hidden">
+<div class="card">
+<h2>What I’ve Learned 💛</h2>
+<p>
+I learned that love is not just about intentions.<br><br>
+It’s about respect, trust, and asking before acting.<br><br>
+I should never touch your things without your permission again.
+</p>
+<button onclick="memories()">Our Memories</button>
+</div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="hidden">
+<div class="card">
+<h2>Our Memories 🌼</h2>
+
+<div class="reason">💋 First kiss in my room</div>
+<div class="reason">🚶 Walking all the way to Poland together</div>
+<div class="reason">🍦 Ice cream at Dahme beach at night</div>
+
+<p>These moments mean everything to me.</p>
+
+<button onclick="reasons()">Reasons I Love You</button>
+</div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons" class="hidden">
+<div class="card">
+<h2>Reasons I Love You 🌹</h2>
+
+<div class="reason">💛 You make life feel lighter</div>
+<div class="reason">🦆 You make me smile even on bad days</div>
+<div class="reason">🌼 You feel like home</div>
+<div class="reason">✨ Because you're Joey… and that’s enough</div>
+
+<button onclick="finalMsg()">Final Message</button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+<div class="card">
+<div class="duck">🦆</div>
+
+<h2>My Final Words 💛</h2>
+
+<p>
+Joey,<br><br>
+
+I know I hurt you by throwing away your makeup without asking you.<br><br>
+
+There is no excuse for that.<br>
+Only responsibility.<br><br>
+
+You trusted me with your things… and I broke that trust in that moment.<br><br>
+
+I understand why that hurt you, and I am truly sorry for it.<br><br>
+
+What we have is important to me — every memory, every laugh, every moment we shared.<br><br>
+
+But none of it matters more than your trust and respect.<br><br>
+
+I promise I will never touch or decide anything about your belongings without asking you again.<br><br>
+
+Not because I’m scared… but because you deserve respect.<br><br>
+
+I’m not asking you to forgive me right now.<br>
+I just hope one day I can earn your trust back through my actions.<br><br>
+
+Thank you for reading this.<br><br>
+
+— Abdullah 💛
+</p>
+
+<button onclick="end()">🦆</button>
+</div>
+</section>
+
+<!-- END -->
+<section id="end" class="hidden">
+<div class="card">
+<h1>Thank You Joey 💛</h1>
+<p>
+No matter what happens…<br>
+You will always mean something special to me.
+</p>
+</div>
+</section>
+
+<script>
+function step3(){
+hideAll();
+document.getElementById("step3").classList.remove("hidden");
+}
+
+function memories(){
+hideAll();
+document.getElementById("memories").classList.remove("hidden");
+}
+
+function reasons(){
+hideAll();
+document.getElementById("reasons").classList.remove("hidden");
+}
+
+function finalMsg(){
+hideAll();
+document.getElementById("final").classList.remove("hidden");
+}
+
+function end(){
+hideAll();
+document.getElementById("end").classList.remove("hidden");
+}
+
+function hideAll(){
+let sections=document.querySelectorAll("section");
+sections.forEach(s=>s.classList.add("hidden"));
+}
+                                                                                                 </script>
